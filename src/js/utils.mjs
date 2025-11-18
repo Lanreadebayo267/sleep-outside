@@ -1,23 +1,26 @@
-// wrapper for querySelector...returns matching element
-export function qs(selector, parent = document) {
-  return parent.querySelector(selector);
-}
-// or a more concise version if you are into that sort of thing:
-// export const qs = (selector, parent = document) => parent.querySelector(selector);
+// src/js/utils.mjs
+export function loadHeaderFooter() {
+  const headerTarget = document.getElementById('site-header');
+  const footerTarget = document.getElementById('site-footer');
 
-// retrieve data from localstorage
-export function getLocalStorage(key) {
-  return JSON.parse(localStorage.getItem(key));
+  if (headerTarget) {
+    headerTarget.innerHTML = `
+      <header class="site-header container">
+        <a href="/"><h2>NaijaExplorer</h2></a>
+        <nav><!-- add nav links --></nav>
+      </header>
+    `;
+  }
+  if (footerTarget) {
+    footerTarget.innerHTML = `
+      <footer class="site-footer container">
+        <p>&copy; ${new Date().getFullYear()} Your Site</p>
+      </footer>
+    `;
+  }
 }
-// save data to local storage
-export function setLocalStorage(key, data) {
-  localStorage.setItem(key, JSON.stringify(data));
-}
-// set a listener for both touchend and click
-export function setClick(selector, callback) {
-  qs(selector).addEventListener("touchend", (event) => {
-    event.preventDefault();
-    callback();
-  });
-  qs(selector).addEventListener("click", callback);
+
+export function getParam(name) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(name);
 }
